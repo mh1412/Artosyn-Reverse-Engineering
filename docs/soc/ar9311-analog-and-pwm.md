@@ -78,6 +78,10 @@ The [Ascent Gnd485 buzzer](../devices/ascent-vrx.md#buzzer-and-pwm) instead uses
 channel 0 of `0x01000000` at 1 kHz. Its stock PWM5 setting has an unresolved
 physical load and is not a confirmed fan connection.
 
+The [P1 VRX Nano](../devices/betafpv-p1-vrx-nano.md#buzzer-and-status-leds)
+preserves the second-controller PWM8 buzzer mapping. Its stock ADC script also
+establishes GPIO97 as keypad enable on that board.
+
 Linux PWM chip numbers depend on probe/allocation order; they are not controller
 addresses. Physical brightness and acoustic output are separate from register
 or API readback.

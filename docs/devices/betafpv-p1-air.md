@@ -3,6 +3,7 @@
 [Devices](README.md) · [Documentation index](../../README.md)
 
 For the receiving goggles, see [P1 / VR04 HD hardware](betafpv-vr04-hd-goggles.md).
+The separate [P1 HD VRX Nano](betafpv-p1-vrx-nano.md) provides HDMI output.
 
 This study covers the standard P1 Air unit investigated from October 22 through
 November 1/2 UTC, 2026, initially running **P1_SKY 1.0.44.rel**. It does not describe

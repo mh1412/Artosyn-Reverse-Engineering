@@ -8,6 +8,9 @@ by their owner as P1 / VR04 HD. They are the ground/display unit, separate from
 the [P1 Air transmitter](betafpv-p1-air.md). The enclosure and PCB revision were
 not independently inspected.
 
+For the separate HDMI receiver, see [P1 HD VRX Nano hardware](betafpv-p1-vrx-nano.md).
+Its LT9611EX bridge and keypad-enable wiring have their own evidence scope.
+
 The investigation combined read-only live inspection with extraction of the
 preserved vendor `dtb1` and `userapp1` partitions. The running host and radio
 software were modified; live driver names, USB descriptors and display modes
