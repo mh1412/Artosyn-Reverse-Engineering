@@ -13,6 +13,8 @@ Recovered formats at the host, radio, media and MCU boundaries. Hardware framing
 - [AR8030 host-link framing, sockets and telemetry](ar8030-host-link.md)
 - [AR8030 internal data framing, events and routing](ar8030-internal-data.md)
 - [AR8030 wireless MAC and control formats](ar8030-wireless-format.md)
+- [AR8030 over-the-air waveform, bit ordering and SDR demodulation](ar8030-sdr-demodulation.md)
+- [Executable SDR decoder and exact tables](../../tools/ar8030/README.md)
 - [AR8030 acquisition, timing and resource management](ar8030-link-management.md)
 - [AR8030 channel measurement and selection](ar8030-channel-policy.md)
 - [AR8030 automatic channel scanning and service lifecycle](ar8030-automatic-channel-scan.md)

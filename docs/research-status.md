@@ -14,6 +14,7 @@ product revision or physical failure path has been reviewed.
 | Ascent Gnd485 | AR9311 host, Linux services, USB management, NAND/GPT, root access and compressed-video extraction | Broader board revisions, complete peripheral wiring and stock failure recovery |
 | Ascent Lite Sky482 | Host/radio architecture, stock ASW updater, raw NAND layout and restricted flash repair | General BootROM recovery and behavior across firmware revisions |
 | AR8030 | Matched image identities, loading, RISC-V analysis, host/RF formats, worker and policy reconstruction | Complete ISA/RTOS semantics, waveform specification, calibrated RF measurements and all operating modes |
+| AR8030 SDR decoding | Measured 20 MHz 16-QAM payload recovery, exact pilot/gather/FEC method, separate-recording frozen-calibration validation and two decoded HEVC pictures | Full FCH information, real-RF 64-QAM, mask transfer across connections, other bandwidths and sustained real-time decoding |
 | AR9311 media | Vendor decoder command/initialization analysis, codec firmware probes, GE2D and incomplete-picture experiments | Reliable same-picture slice continuation, early-output readiness and end-to-end latency |
 | AR9311 platform | Register map, GPIO readback, display wiring and selected clock/reset observations | Full silicon identification, clock ownership, RTC operation and board-specific electrical validation |
 | BETAFPV P1 Air | Installed 1.0.44 identity, SC231AI/ISP findings, stock video records, NAND and calibration storage | Full stock AE/AWB, updater failure paths and RF-power calibration accuracy |
@@ -36,6 +37,14 @@ product revision or physical failure path has been reviewed.
   stock boots may change application or factory-volume metadata.
 
 ## Selected corrections
+
+The [SDR decoding study](experiments/ar8030-sdr-decoding.md) advances earlier
+header-only and partial payload work to a complete decoding chain for one
+profile. A standard-related LDPC graph was insufficient without exact carrier
+ordering, affine syndrome and mask coordinates. The preserved modulation
+classifier correction uses normalized constellation discrimination rather than
+raw EVM alone. Two valid decoded pictures are not uninterrupted video playback
+or a latency measurement. See the [receiver method](protocols/ar8030-sdr-demodulation.md).
 
 The [G11 stock video studies](systems/g11-stock-video-ingest.md) retain UDP
 parser truncation, cache-consumption and RTSP reuse limits. The

@@ -1,0 +1,95 @@
+{
+  "schema": "ar8030-decoder-files-v1",
+  "tables_uncompressed_sha256": "b363c5c3f76f3b60793132421bae006065a3415a6c6090b2205c7bc5db15ef4b",
+  "tables_uncompressed_bytes": 14209568,
+  "files": {
+    ".gitignore": {
+      "bytes": 32,
+      "sha256": "4c206e794c6a46d48fb1d94e2208b0d2363e64fe4fcc7faf9b1473438fb7c22e"
+    },
+    "NOTICE.md": {
+      "bytes": 1697,
+      "sha256": "7df7c17060886fedcdfe77c5a301ed29a07b56516298213a20b6626100c1e659"
+    },
+    "README.md": {
+      "bytes": 7160,
+      "sha256": "d6b0df22d4ee24a205f2127bb4ab84859ad503aa10e56b254b64082c8e3ef727"
+    },
+    "VALIDATION.json": {
+      "bytes": 2135,
+      "sha256": "822c5dcc88aa1c6d3f831ccee5799191c5320a71fb61e90e709673d49fe38479"
+    },
+    "artifact_io.py": {
+      "bytes": 1807,
+      "sha256": "733a2e2f585ee28af048b49d39807fd4ece29f1d2c5a89c8808446a90a8e1d22"
+    },
+    "decode_frozen.py": {
+      "bytes": 4832,
+      "sha256": "466829e456974e012504f60e07e2b560cff4a94528c3e1239416338446f3ae3c"
+    },
+    "decode_scan.py": {
+      "bytes": 4828,
+      "sha256": "84b4e656cd6634e9aacaa6f2a465535fa58618b6f835ba1b7253d394fb37d926"
+    },
+    "extract_video.mjs": {
+      "bytes": 2459,
+      "sha256": "0b7420d2b2d9763c1cc5b9747cd2119f34ddd49a77848af73349cca750b09f14"
+    },
+    "freeze_calibration.py": {
+      "bytes": 2688,
+      "sha256": "4f82d3620108ca8f919aa60bb5d6dc50573e7620ac456fc1a8702e9800e5e13c"
+    },
+    "requirements.txt": {
+      "bytes": 28,
+      "sha256": "7023242b770d49ce9ecb20d09f5fe72417242ce3c99aa142bd6cbd175a4d4753"
+    },
+    "research_decoder.py": {
+      "bytes": 19025,
+      "sha256": "fa13e067b704cc400b13d31f8d238ced215fd3340980253266c8d6b2882a6dd6"
+    },
+    "scan_capture.py": {
+      "bytes": 2573,
+      "sha256": "1032537a4eb7c9e7eb043f8557f8fb9f7214cb54026790a65acf8c478590d5fc"
+    },
+    "supplied_receiver.py": {
+      "bytes": 7677,
+      "sha256": "ec459729ff1330b00f566966fa48ee28398bc975869a0bd2e8c8e3e8597038bd"
+    },
+    "tables/decoder_tables.json.gz": {
+      "bytes": 3169529,
+      "sha256": "285bb467f46c6ef440cb3999c8613bce13e6d1622cb784475d8c00b877c1d258"
+    },
+    "test_iq_pipeline.py": {
+      "bytes": 3124,
+      "sha256": "e174f22c931627dedc1bb8162604f849b33b600184715000025d8f83ae1dbe70"
+    },
+    "test_portable.py": {
+      "bytes": 3723,
+      "sha256": "16af061f3e7779462c0efac283c38059e9d7e7df18d2141d16e0adcc5a509961"
+    },
+    "test_research.py": {
+      "bytes": 9068,
+      "sha256": "20aa86187f47ad97a4a31e7bbf77d7340ca54474d456ed48f5695959fb19b857"
+    },
+    "test_supplied.py": {
+      "bytes": 5312,
+      "sha256": "4740f8e88f205b3682528cdf4118b8f19f0499a50829e8047aaee114e2c7d59e"
+    },
+    "verify.py": {
+      "bytes": 801,
+      "sha256": "833f72395dd75e96964d9d5e1f6d125a8cdd35cd504934fcbd222b761053f002"
+    },
+    "video/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "video/package.json": {
+      "bytes": 18,
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    "video/video.js": {
+      "bytes": 6361,
+      "sha256": "fe255c91b888b73215dd5dc9d133928d7516939b5686e1507f6401019f540eb9"
+    }
+  }
+}

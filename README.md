@@ -15,6 +15,9 @@ and measured hardware behavior.
 - [Skydroid G11](docs/devices/skydroid-g11.md)
 - [Artosyn Proxima-9311 / AR9311](docs/soc/ar9311.md)
 - [Artosyn AR8030 radio firmware](docs/soc/ar8030.md)
+- [AR8030 over-the-air waveform and SDR demodulation](docs/protocols/ar8030-sdr-demodulation.md)
+- [AR8030 SDR packet and video decoding results](docs/experiments/ar8030-sdr-decoding.md)
+- [Run the offline SDR decoder: code, exact tables and instructions](tools/ar8030/README.md)
 
 ## Documentation index
 

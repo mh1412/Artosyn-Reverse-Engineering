@@ -34,8 +34,11 @@ binding, MCS negotiation, timing and recovery. AP and DEV are radio roles;
 they do not establish Wi-Fi interoperability.
 
 The exposed MAC bytes and PHY register fields describe only the investigated
-subset. Preambles, complete coding/interleaving, waveform generation and all RF
-timing modes remain separate physical-layer questions.
+subset. Later [SDR decoding](ar8030-sdr-demodulation.md) establishes acquisition,
+pilots, carrier-to-codeword mapping and payload recovery for a 20 MHz 16-QAM
+downlink profile. It does not establish all waveforms, full native FCH semantics,
+universal whitening or all RF timing modes. The [validation summary](../experiments/ar8030-sdr-decoding.md)
+separates actual RF/video results from synthetic checks of the 64-QAM profile.
 
 ## Ascent receiver media boundary
 

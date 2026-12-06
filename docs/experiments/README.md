@@ -4,6 +4,10 @@
 
 Dated investigations of stock firmware and hardware, with their methods, observations and limits.
 
+## AR8030 over-the-air reception
+
+- [SDR packet and video decoding: measured results and reproduction limits](ar8030-sdr-decoding.md)
+
 ## Ascent access and recovery
 
 - [Ascent file uploads: acknowledgement, persistence and session state](ascent-file-upload.md)

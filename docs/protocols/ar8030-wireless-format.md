@@ -7,6 +7,12 @@ stages 216–234. Later AP firmware and P1 integration are separate validation
 stages. These are MAC bytes and control fields exposed by radio hardware,
 not a complete waveform, preamble, coding or interleaving specification.
 
+Later [SDR demodulation research](ar8030-sdr-demodulation.md) recovers actual
+payload banks for one 20 MHz downlink profile and validates a subset of the MAC
+format below. It supplies physical carrier ordering, pilots, affine LDPC and
+transport-group reconstruction without making every firmware MAC form an
+RF-validated form. See the [decoding results](../experiments/ar8030-sdr-decoding.md).
+
 ## Namespaces
 
 | Term | Meaning |
@@ -249,6 +255,13 @@ FC data also appears in the independent Linux application stream on MAC port 3 /
 host socket 2, including MSP. No C8 packets therefore does not imply no telemetry.
 
 ## Seven-byte PHY control
+
+These software-extracted control candidates are not interchangeable with the
+two 192-bit coded FCH rows recovered by the SDR method. A full-byte checksum
+match establishes that check only, not the original encoder input, command
+admission or physical-header semantics. Readback words and status can be
+sequential hardware reads; a consistent software snapshot alone does not prove
+an atomic RF latch.
 
 The hardware exposes another control message beginning at bit 28 of sampled
 control-header words:

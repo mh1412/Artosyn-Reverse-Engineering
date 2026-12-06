@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "name": "training-scan",
+      "rc": 0,
+      "seconds": 6.661951415240765
+    },
+    {
+      "name": "training-decode",
+      "rc": 0,
+      "seconds": 4.086350603029132
+    },
+    {
+      "name": "freeze",
+      "rc": 0,
+      "seconds": 0.2853018119931221
+    },
+    {
+      "name": "test-scan",
+      "rc": 0,
+      "seconds": 5.854397106915712
+    },
+    {
+      "name": "test-decode",
+      "rc": 0,
+      "seconds": 2.408455576747656
+    },
+    {
+      "name": "video-extract",
+      "rc": 0,
+      "seconds": 0.03921410068869591
+    },
+    {
+      "name": "video-decode",
+      "rc": 0,
+      "seconds": 0.09866783954203129
+    }
+  ],
+  "hardware_access": false,
+  "raw_iq_rescanned": true,
+  "calibration_regenerated_exact": true,
+  "refit_on_test": false,
+  "valid_banks": 176,
+  "video_port_bytes": 707580,
+  "native_video_packets": 119,
+  "decoded_frames": 2,
+  "received_video_bytes_exact": true,
+  "decoded_pixels_exact": true,
+  "scope": "Offline replay on preserved real RF, not a new RF experiment; recordings and lab identifiers are not distributed.",
+  "tests": {
+    "status": "PASS",
+    "count": 15,
+    "command": "python3 -B -m unittest discover -p 'test_*.py' -v",
+    "includes": [
+      "synthetic IQ for both profiles",
+      "known weak-bit correction",
+      "wrong-mask rejection",
+      "malformed IQ metadata and shape",
+      "relocated freeze and tamper rejection"
+    ],
+    "development_correction": "Ported graph test initially omitted its parity-row count variable; test fixture corrected before final 15-test pass."
+  },
+  "changes_from_validated_receiver": [
+    "lossless gzip table input",
+    "portable relative calibration files and bound implementation hashes",
+    "explicit input shape/continuity checks",
+    "reference codec parameter sets no longer emitted",
+    "relative native video parser import",
+    "self-contained synthetic tests; standard graph comparison remains historical"
+  ],
+  "software": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "node": "v22.22.0",
+    "ffmpeg": "6.1.1-3ubuntu5"
+  }
+}
