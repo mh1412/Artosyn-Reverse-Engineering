@@ -17,6 +17,8 @@ Stock service ownership, media pipelines and interfaces. Diagnostic applications
 
 ## BETAFPV
 
+- [P1 Air: hardware connections and stock camera/media architecture](../devices/betafpv-p1-air.md)
+- [P1 SC231AI camera pipeline and stock ISP findings](../soc/ar9311-p1-camera.md)
 - [VR04 reference stock media graph and MPP interfaces](vr04-stock-media.md)
 
 ## Skydroid G11
