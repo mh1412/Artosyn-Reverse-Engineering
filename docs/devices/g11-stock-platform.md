@@ -2,6 +2,9 @@
 
 [Devices](README.md) · [G11 overview](skydroid-g11.md)
 
+For the board-level topology, see the [G11 hardware connection diagram](skydroid-g11.md#hardware-connections).
+The connector orientation and unresolved electrical routes are detailed below.
+
 ## Captured firmware
 
 The initial October 22 investigation examined firmware 1.1.2, build

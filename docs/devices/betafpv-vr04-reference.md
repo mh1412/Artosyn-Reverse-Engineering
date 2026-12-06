@@ -24,6 +24,29 @@ The platform uses AR9311/Proxima-9311 and a companion AR8030 radio. The referenc
 codec image is 999,616 bytes, revision 329715; it differs from the Ascent image.
 Panel, keypad, supply and radio-reset wiring must not be transferred to Gnd485.
 
+## Reference air-unit hardware connections
+
+```mermaid
+flowchart LR
+    CAM["NT99235 camera module"] -->|"Two-lane CSI-2 / RAW12; studied mode"| SOC["AR9311: ISP and encoder"]
+    SOC <-->|"I²C0: address 0x1a"| CAM
+    SOC -->|"24 MHz MCLK"| CAM
+    SOC -->|"GPIO104: active-low enable"| CAM
+    SOC -->|"GPIO107: reset"| CAM
+    SOC <-->|"SDIO"| RADIO["AR8030 companion"]
+    RADIO <-->|"RF"| ANT["Antennas"]
+    SOC -->|"GPIO0: active low"| RED["Red status LED"]
+    SOC -->|"GPIO1: active low"| GREEN["Green status LED"]
+```
+
+This diagram belongs to the **NT99235 reference transmitter**, not the
+SC231AI P1 Air or the goggles. The [camera study](../soc/ar9311-nt99235-camera.md)
+records the tested two-lane mode and power sequence. GPIO107 is a camera reset
+here; it is a panel scan strap on the goggles. See the separate
+[goggle connection diagram](betafpv-vr04-hd-goggles.md#hardware-connections)
+for the ground unit. Physical camera contacts and RF front-end routing are not
+mapped by these logical connections.
+
 ## Goggle display and shared rail
 
 The picture path is VO at `0x08810000` → DesignWare DSI at `0x08850000` →

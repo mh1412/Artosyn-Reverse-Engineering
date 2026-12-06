@@ -39,6 +39,29 @@ The downloaded 2.1.2 update did not substitute for installed 1.0.44 evidence.
 Stock camera processing runs through `ar_lowdelay -m 2 -t 1`, the vendor MPP
 libraries, MMZ and kernel modules. No stock `/dev/video*` devices were found.
 
+## Hardware connections
+
+```mermaid
+flowchart LR
+    CAM["SC231AI camera"] -->|"Two-lane CSI-2 / RAW10"| SOC["AR9311: ISP and encoder"]
+    SOC <-->|"I²C: address 0x30"| CAM
+    SOC -->|"24 MHz sensor clock"| CAM
+    SOC <-->|"SDIO"| RADIO["AR8030-family radio"]
+    SOC -->|"GPIO23: active-low reset"| RADIO
+    RADIO <-->|"RF"| ANT["Antennas"]
+    BIND["Bind input"] -->|"GPIO42: active low; vendor DT"| SOC
+    SOC <-->|"SPI"| NAND["XTX SPI NAND"]
+    SOC <-->|"USB"| USB["CDC serial / RNDIS management"]
+    SOC <-->|"UART0: 1152000 baud configured"| UART["Console; physical pads unresolved"]
+```
+
+The [camera study](../soc/ar9311-p1-camera.md) establishes the two-lane RAW10
+path and clock for the studied 1080p60 mode. Camera control is shown by its
+known I²C address without assigning an unverified bus number or connector pin.
+The bind input comes from the stock device tree; its physical long-press
+behavior remains untested. Camera power/reset and LED pins are not imported
+from the NT99235 reference board.
+
 ## Board wiring
 
 Stock startup identifies radio reset as GPIO23, active low. The stock device

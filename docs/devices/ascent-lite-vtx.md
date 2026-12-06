@@ -35,6 +35,25 @@ allocated `mem=64m`; that is not a physical DRAM capacity measurement. Kernel
 logs selected the `fpv405_qfn` board configuration and `cv2004` sensor configuration,
 which identify software selections rather than independently read package markings.
 
+## Hardware connections
+
+```mermaid
+flowchart LR
+    CAM["Camera module"] -.->|"Camera bus unresolved"| HOST["Linux camera / media host"]
+    HOST <-->|"SDIO"| RADIO["AR8030-family radio"]
+    RADIO <-->|"RF"| ANT["Antennas"]
+    HOST <-->|"SPI NAND interface"| NAND["Winbond W25N01GV-family NAND"]
+    HOST <-->|"USB"| USB["Management / USBBurn recovery"]
+    HOST <-->|"UART: ttyAMA0, 115200 baud"| UART["Console; physical pads unresolved"]
+```
+
+This is the documented board topology, with the camera connection dashed
+because its bus and pin routing are not established here. Firmware selects a
+Hi3516CV610 SDK profile and `cv2004` sensor configuration; those names do not
+confirm either package marking. USB management and recovery are different boot
+states on the diagram's USB path. Board GPIOs, camera power/reset, button wiring
+and connector pin numbering remain unresolved.
+
 ## Startup failure and repair
 
 The VTX stopped exposing normal USB and its radio link after script-upload

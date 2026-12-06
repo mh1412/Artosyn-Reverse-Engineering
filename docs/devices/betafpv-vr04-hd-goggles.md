@@ -39,15 +39,38 @@ its `mem=148m` boot limit. The diagnostic live tree declares 256 MiB, reserving
 memory at inspection. These figures describe different layers; none is a new
 DRAM alias or package-capacity measurement.
 
-## LCD, backlight and power wiring
+## Hardware connections
 
-```text
-AR9311 VO 0x08810000 → DSI host 0x08850000 → QY45043A0 LCD
-PWM 0x01000000, channel 1 ─────────────────→ backlight control
-GPIO43 / GPIO95 ──────────────────────────→ reset / second enable
-GPIO42 / GPIO107 ─────────────────────────→ scan-direction straps
-GPIO100 ──────────────────────────────────→ shared panel / SD I/O supply
+```mermaid
+flowchart LR
+    ANT["Antennas"] <-->|"RF"| RADIO["AR8030 companion"]
+    RADIO <-->|"Four-bit SDIO"| SOC["AR9311: decoder and VO"]
+    SOC -->|"GPIO23: active-low reset"| RADIO
+    SOC -->|"MIPI DSI"| LCD["QY45043A0 LCD"]
+    SOC -->|"GPIO43 / 95: reset and enable"| LCD
+    SOC -->|"GPIO42 / 107: scan straps"| LCD
+    SOC -->|"PWM 0x01000000, channel 1"| BL["LCD backlight"]
+    SOC -->|"GPIO100"| RAIL["Shared panel / SD I/O supply"]
+    RAIL --> LCD
+    RAIL --> SD["Removable SD card"]
+    SOC <-->|"Four-bit SD host"| SD
+    KEYS["Button resistor ladder"] -->|"SAR ADC channel 0"| SOC
+    VIN["Supply divider"] -->|"SAR ADC channel 1"| SOC
+    SOC -->|"PWM 0x01002000, channel 0"| BEEP["Buzzer drive"]
+    SOC -->|"SPI 0x01102000"| LED["Addressable RGB LED chain"]
+    SOC <-->|"I²C0: address 0x68"| RTC["DS1307-compatible RTC"]
+    SOC <-->|"SPI"| NAND["XTX SPI NAND"]
+    SOC <-->|"USB"| USB["Management connection"]
 ```
+
+This map combines the preserved stock wiring with the inventory and earlier
+board observations described below. The GPIO100 branches show the documented
+shared supply relationship, not a traced regulator schematic or proof of SD
+card-core power control. Button thresholds and the buzzer connection are stock
+firmware findings; neither was exercised during the December 6 inspection.
+Physical FPC contacts, PCB test pads and package-ball assignments remain open.
+
+## LCD, backlight and power wiring
 
 GPIO numbers below are vendor controller-global numbers, **not FPC contacts,
 connector pins or SoC ball numbers**. The seven GPIO banks at `0x0a10a000` have

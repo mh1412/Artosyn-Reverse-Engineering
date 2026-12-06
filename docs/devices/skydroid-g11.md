@@ -24,17 +24,42 @@ Linux-visible memory is not total installed DRAM. The manufacturer manual's
 memory specification and the device's reserved multimedia regions should be
 kept separate from physical component identification.
 
+## Hardware connections
+
+```mermaid
+flowchart LR
+    INPUT["Sticks, switches and buttons"] --> MCU["GD32F330-family control MCU"]
+    POWER["Power button"] -->|"PC13: active low"| MCU
+    BAT["Battery sensing"] -->|"ADC8; ADC17 reference"| MCU
+    CHARGE["Charge status"] -->|"PB11 / PF7"| MCU
+    MCU <-->|"ttyS1: 115200 baud, 8N1"| HOST["SigmaStar Linux host"]
+    HOST <-->|"Internal USB: 480 Mbit/s"| RADIO["Artosyn AR8030-family radio"]
+    RADIO <-->|"RF"| ANT["Antennas"]
+    HOST <-->|"SDIO"| WIFI["Separate Wi-Fi / Bluetooth device"]
+    TOUCH["Goodix touchscreen"] -->|"Input connection; bus untraced"| HOST
+    HOST -->|"Display path; physical interface untraced"| LCD["Screen"]
+    HOST <-->|"NAND interface"| NAND["NAND storage"]
+    MCU -->|"Stock PPM observed"| PPM["GH1.25: RX/PPM contact"]
+    HOST -.->|"Ethernet path; PHY / magnetics untraced"| ETH["GH1.25: T+ / T- / R+ / R-"]
+```
+
+The diagram separates the Artosyn USB radio from the SDIO Wi-Fi/Bluetooth
+device. Solid lines show documented functional connections, not complete
+physical pinouts; the dashed Ethernet path preserves the unresolved coupling
+circuit. Touchscreen and screen bus types are not assigned by this inventory.
+
+The stock MCU-to-radio RC route is still untraced, so no direct wire between
+those blocks is asserted. The [connector study](g11-stock-platform.md#connector-diagram)
+provides the manufacturer's contact orientation; external serial return wiring
+and charging USB-C data routing remain unresolved. MCU pin names such as PC13
+are separate from Linux host GPIO numbers.
+
 ## Control and radio paths
 
-```text
-Physical controls → MCU ↔ UART ↔ Linux application/HAL
-                                      │
-                          Artosyn client / host daemon
-                                      │
-                               kernel USB driver
-                                      │
-                                    AR8030
-```
+Physical controls reach the MCU, while the Linux application/HAL communicates
+with it over `ttyS1`. The host's Artosyn client talks through the daemon and
+kernel USB driver to the radio. This software path does not establish the
+complete physical RC forwarding route.
 
 Ethernet is bridged to the radio network. Neither this bridge nor a connector
 marked UART establishes that a CRSF transmitter interface is available.

@@ -3,6 +3,8 @@
 [Documentation index](../../README.md)
 
 Product identity, board wiring, installed components and stock firmware observations.
+Device pages include hardware connection diagrams; the VR04 reference page
+separates its NT99235 air-unit diagram from the P1 / VR04 goggle wiring.
 
 ## Ascent
 
