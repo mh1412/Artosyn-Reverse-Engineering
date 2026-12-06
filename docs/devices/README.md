@@ -12,6 +12,7 @@ Product identity, board wiring, installed components and stock firmware observat
 ## BETAFPV
 
 - [BETAFPV P1 Air](betafpv-p1-air.md)
+- [BETAFPV P1 / VR04 HD goggles: LCD, buttons, buzzer and wiring](betafpv-vr04-hd-goggles.md)
 - [BETAFPV VR04 stock platform and related air-unit notes](betafpv-vr04-reference.md)
 
 ## Skydroid G11

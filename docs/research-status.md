@@ -18,6 +18,7 @@ product revision or physical failure path has been reviewed.
 | AR9311 media | Vendor decoder command/initialization analysis, codec firmware probes, GE2D and incomplete-picture experiments | Reliable same-picture slice continuation, early-output readiness and end-to-end latency |
 | AR9311 platform | Register map, GPIO readback, display wiring and selected clock/reset observations | Full silicon identification, clock ownership, RTC operation and board-specific electrical validation |
 | BETAFPV P1 Air | Installed 1.0.44 identity, SC231AI/ISP findings, stock video records, NAND and calibration storage | Full stock AE/AWB, updater failure paths and RF-power calibration accuracy |
+| [P1 / VR04 HD goggles](devices/betafpv-vr04-hd-goggles.md) | December 6 live inventory; preserved 2.1.3 panel and buzzer code; LCD GPIOs, ADC button ladder, supply sensing and RTC | Physical FPC/test-pad pinout, individual button measurements, `res` contact, GPIO97/105 functions and buzzer circuit |
 | VR04/reference air | Stock access, media/session framing, MPP/MID interfaces, panel and NT99235 findings | Sensor/board revision equivalence, unresolved frame layouts, OTA transformation and full peripheral coverage |
 | Skydroid G11 | Stock platform, USB radio, GD32 images, UART/trainer formats, power/battery signals and vendor video SDK | Complete MCU-to-radio control routing, serial return wiring, physical display composition and off/wake timing |
 

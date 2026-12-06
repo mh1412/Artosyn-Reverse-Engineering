@@ -2,6 +2,11 @@
 
 [Devices](README.md) · [Documentation index](../../README.md)
 
+For the connected goggles inspected on December 6, 2026, see the
+[P1 / VR04 HD hardware page](betafpv-vr04-hd-goggles.md). It adds live inventory,
+the preserved 2.1.3 vendor image, button thresholds and buzzer wiring. This page
+retains the earlier reference findings and their associated air-unit scope.
+
 ## Identity and scope
 
 VR04 names the goggle platform. Historical research also used `VR04-air` as a
@@ -31,6 +36,10 @@ Sleep-Out with 32 ms delay and Display-On with 40 ms delay; register `0x98`
 returns panel ID `0x96`. A configuration value 1488 was interpreted as a
 possible DSI bitrate, not independently established. Other named panel/bridge
 variants in the binary do not identify the fitted panel.
+
+The [preserved 2.1.3 panel library](betafpv-vr04-hd-goggles.md#lcd-backlight-and-power-wiring)
+instead stores 16-byte records and uses an 800 ms Sleep-Out delay. The older
+32 ms value above is specific to the reference binary.
 
 | Global GPIO | Reference goggle role |
 | --- | --- |

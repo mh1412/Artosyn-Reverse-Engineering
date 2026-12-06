@@ -11,6 +11,10 @@ the [device boundary](../devices/betafpv-vr04-reference.md#identity-and-scope)
 must accompany them. This article reports the retained investigation, not a new
 login, package extraction or firmware installation.
 
+The later [connected-goggles inspection](../devices/betafpv-vr04-hd-goggles.md)
+read a preserved `P1_GND_COMMON 2.1.3.rel` application bank. Its image identities
+and hardware findings are recorded separately from this older access study.
+
 Stock air and ground both exposed USB Ethernet at `192.168.3.100`, hostname
 `art_sirius`, with the recorded root password `artosyn`. Hostname alone could
 not distinguish them. The air identified itself through `product_version=P1_SKY`,

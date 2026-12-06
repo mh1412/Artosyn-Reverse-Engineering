@@ -11,7 +11,7 @@ and measured hardware behavior.
 - [Ascent VRX / Gnd485](docs/devices/ascent-vrx.md)
 - [Ascent Lite VTX / Sky482](docs/devices/ascent-lite-vtx.md)
 - [BETAFPV P1 Air](docs/devices/betafpv-p1-air.md)
-- [BETAFPV VR04 stock platform and related air-unit notes](docs/devices/betafpv-vr04-reference.md)
+- [BETAFPV P1 / VR04 HD goggles: LCD, buttons and wiring](docs/devices/betafpv-vr04-hd-goggles.md)
 - [Skydroid G11](docs/devices/skydroid-g11.md)
 - [Artosyn Proxima-9311 / AR9311](docs/soc/ar9311.md)
 - [Artosyn AR8030 radio firmware](docs/soc/ar8030.md)

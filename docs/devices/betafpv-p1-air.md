@@ -2,6 +2,8 @@
 
 [Devices](README.md) · [Documentation index](../../README.md)
 
+For the receiving goggles, see [P1 / VR04 HD hardware](betafpv-vr04-hd-goggles.md).
+
 This study covers the standard P1 Air unit investigated from October 22 through
 November 1/2 UTC, 2026, initially running **P1_SKY 1.0.44.rel**. It does not describe
 the P1 AIO or Matrix. The tested camera is **SC231AI**, distinct from the

@@ -1,6 +1,6 @@
 # AR9311 stock ADC, temperature and PWM findings
 
-[SoC studies](README.md) · [VR04 board](../devices/betafpv-vr04-reference.md)
+[SoC studies](README.md) · [VR04 goggles hardware](../devices/betafpv-vr04-hd-goggles.md)
 
 These findings come from vendor-driver reconstruction and reference-board
 measurements retained at kernel snapshot `e3885c6394a7025eacd3a23f473276d9823beb25`.
@@ -64,7 +64,9 @@ the goggle backlight and `0x01002000` for the buzzer. Per channel N:
 
 Period is OFF+ON. The studied stock backlight uses channel 1 of `0x01000000`,
 with a 500000 ns period and duty `level × 40000 + 100000` ns for levels 1–10.
-Disabling it writes duty zero while leaving enable set. The buzzer uses channel
+The earlier implementation disables it by writing duty zero while leaving enable
+set. The [preserved P1_GND_COMMON 2.1.3 panel library](../devices/betafpv-vr04-hd-goggles.md#lcd-backlight-and-power-wiring)
+writes both duty and enable to zero. The buzzer uses channel
 0 of `0x01002000`, period 260000 ns and duty `volume × 13000` ns. Volume 10 is
 50% duty. These are board policies, not universal PWM hardware limits.
 
