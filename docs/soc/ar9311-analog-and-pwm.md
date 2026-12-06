@@ -31,6 +31,10 @@ mV at the pin. Omitting the offset produced about 22 mV pin error, or 0.46 V at
 the reported roughly 20.7:1 divider. The 6.0/7.1/8.4 V test points do not separate
 ADC full-scale error from divider error or establish SoC-wide accuracy.
 
+Gnd485 has a separate [stock supply-voltage fit](../devices/ascent-vrx.md#supply-sensing-temperature-and-fan)
+and channel assignment. Its menu keys use an external I²C ADC, unlike the
+goggle key ladder on the on-chip ADC.
+
 ## Protemp engine
 
 | Offset | Role |
@@ -69,6 +73,10 @@ set. The [preserved P1_GND_COMMON 2.1.3 panel library](../devices/betafpv-vr04-h
 writes both duty and enable to zero. The buzzer uses channel
 0 of `0x01002000`, period 260000 ns and duty `volume × 13000` ns. Volume 10 is
 50% duty. These are board policies, not universal PWM hardware limits.
+
+The [Ascent Gnd485 buzzer](../devices/ascent-vrx.md#buzzer-and-pwm) instead uses
+channel 0 of `0x01000000` at 1 kHz. Its stock PWM5 setting has an unresolved
+physical load and is not a confirmed fan connection.
 
 Linux PWM chip numbers depend on probe/allocation order; they are not controller
 addresses. Physical brightness and acoustic output are separate from register

@@ -11,7 +11,7 @@ product revision or physical failure path has been reviewed.
 
 | Area | Documented findings | Still open or bounded |
 | --- | --- | --- |
-| Ascent Gnd485 | AR9311 host, Linux services, USB management, NAND/GPT, root access and compressed-video extraction | Broader board revisions, complete peripheral wiring and stock failure recovery |
+| [Ascent Gnd485](devices/ascent-vrx.md) | Stock GPIO/bus map, measured menu keys and LINK, audible buzzer path, HDMI control, supply sensing, Linux services, NAND/GPT and compressed-video extraction | Physical connector/pad pinouts, fan control, shared-label loads, IMU population, broader revisions and stock failure recovery |
 | Ascent Lite Sky482 | Host/radio architecture, stock ASW updater, raw NAND layout and restricted flash repair | General BootROM recovery and behavior across firmware revisions |
 | AR8030 | Matched image identities, loading, RISC-V analysis, host/RF formats, worker and policy reconstruction | Complete ISA/RTOS semantics, waveform specification, calibrated RF measurements and all operating modes |
 | AR8030 SDR decoding | Measured 20 MHz 16-QAM payload recovery, exact pilot/gather/FEC method, separate-recording frozen-calibration validation and two decoded HEVC pictures | Full FCH information, real-RF 64-QAM, mask transfer across connections, other bandwidths and sustained real-time decoding |

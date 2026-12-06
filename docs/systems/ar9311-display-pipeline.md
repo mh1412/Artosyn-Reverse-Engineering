@@ -14,7 +14,8 @@ an LT9611-compatible register interface; reads of registers 0/1/2 yielded
 the package marking.
 
 The bridge is on I²C bus 1 at address `0x3b`, through the DesignWare controller
-at `0x01202000`, GIC SPI 33 and 400 kHz bus timing. GPIO107 supplies reset;
+at `0x01202000`, GIC SPI 33 and 400 kHz bus timing. The 18.21.10 stock script
+labels GPIO107 `LT9611_RSTN`, drives it low then high, and waits 300 ms.
 GPIO106 is the noted interrupt connection, but the examined Linux path polls
 connector status. Board rail definitions are fixed-supply assumptions rather
 than demonstrated Linux-controlled rail sequencing.
@@ -22,6 +23,9 @@ than demonstrated Linux-controlled rail sequencing.
 VO is at `0x08810000`, GIC SPI 70; DSI is at `0x08850000`. Early firmware still
 establishes some pinmux, clocks and supplies. The reference goggle's panel timing
 and power sequencing cannot be transferred unchanged to this HDMI board.
+
+The [receiver hardware page](../devices/ascent-vrx.md#hdmi-display-wiring) ties
+these signals to the full board map and identifies the preserved stock artifacts.
 
 ## Matched stock timing
 

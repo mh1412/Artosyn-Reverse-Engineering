@@ -6,7 +6,7 @@ Product identity, board wiring, installed components and stock firmware observat
 
 ## Ascent
 
-- [Ascent VRX / Gnd485](ascent-vrx.md)
+- [Ascent VRX / Gnd485: hardware, buttons, buzzer and wiring](ascent-vrx.md)
 - [Ascent Lite VTX / Sky482](ascent-lite-vtx.md)
 
 ## BETAFPV

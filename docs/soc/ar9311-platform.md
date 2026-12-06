@@ -86,18 +86,14 @@ outputs; switching glitches were not measured with a scope.
 
 ## Gnd485 GPIO consumers
 
-| Global line | Board function and configured behavior |
-| --- | --- |
-| 3 | AR8030 reset, active low |
-| 9 | USB device/debug-mode selection, high |
-| 10 | USB debug selection, low |
-| 12 | Radio 3.3 V supply enable, high; 100 ms startup delay |
-| 14 | SD power enable, high |
-| 35 | Radio I/O voltage selection, high for 3.3 V |
-| 36 | SD I/O voltage selection, high for 3.3 V |
-| 41 | Upstream radio power enable, high; 100 ms startup delay |
-| 106 | HDMI bridge interrupt noted in wiring; Linux uses polling |
-| 107 | HDMI bridge reset, configured active high |
+The [Ascent VRX hardware map](../devices/ascent-vrx.md#host-gpio-wiring) records
+host GPIO numbers, bank/line names, stock startup levels and evidence limits.
+It includes LINK, hardware-ID straps, LED, USB selection, radio/SD supplies,
+HDMI control and the vendor DT's optional IMU/VBUS connections.
+
+In particular, stock GPIO107 is labeled `LT9611_RSTN` and is driven low then
+high before a 300 ms wait. The reconstructed active-high descriptor is not
+proof of electrical reset polarity.
 
 These assignments differ from the reference goggle, whose radio reset is line
 23 and panel uses lines 42/43/95/100/107. Reference air-unit line 42 is a bind
@@ -114,9 +110,11 @@ These findings do not establish CPU, DDR, USB, codec or display PLL sequencing.
 | Removable SD | `0x0a1080c0` / `0x0a1080c4` | `0x80` / 0 |
 
 SEL bits 7:6 encode source rate as `25 MHz << tap`, yielding 25/50/100/200 MHz.
-Only 100 MHz sources were hardware-tested in this Gnd485 work. Card clocks are
-separately divided and capped at 50 MHz, four-bit width and 3.3 V, without 1.8 V
-switching. CFG updates replace only the low five phase bits.
+Only 100 MHz sources were hardware-tested in this Gnd485 work. In that
+diagnostic profile, card clocks were separately divided and capped at 50 MHz,
+four-bit width and 3.3 V, without 1.8 V switching. The vendor DT advertises
+additional SD/UHS capabilities; this test limit is not a stock capability limit.
+CFG updates replace only the low five phase bits.
 
 | Gate word | Recovered gate bits |
 | --- | --- |
