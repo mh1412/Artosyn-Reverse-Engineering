@@ -8,6 +8,10 @@ Dated investigations of stock firmware and hardware, with their methods, observa
 
 - [SDR packet and video decoding: measured results and reproduction limits](ar8030-sdr-decoding.md)
 
+## Moonlight over-the-air reception
+
+- [Dual-receiver IQ capture and verified HEVC recovery](moonlight-sdr-decoding.md)
+
 ## Ascent access and recovery
 
 - [Ascent file uploads: acknowledgement, persistence and session state](ascent-file-upload.md)

@@ -8,6 +8,7 @@ Stock image formats, boot chains, binary reconstruction, updates and recovery.
 
 - [Firmware components, formats and update paths](architecture-and-updates.md)
 - [OTRA containers and extraction-tool boundaries](otra-extraction.md)
+- [Moonlight VTX: A7 RTOS image and Linux runtime loading](../devices/avatar-moonlight-vtx.md#firmware-image-boundary)
 
 ## AR8030 radio
 

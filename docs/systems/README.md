@@ -7,6 +7,7 @@ Stock service ownership, media pipelines and interfaces. Diagnostic applications
 ## Overview
 
 - [System architecture and video paths](video-paths.md)
+- [Moonlight VTX: Linux/FreeRTOS service split and media/radio diagram](../devices/avatar-moonlight-vtx.md)
 
 ## Ascent
 

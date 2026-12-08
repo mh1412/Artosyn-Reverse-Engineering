@@ -1,0 +1,14 @@
+{
+  "source": "Stock Avatar Moonlight VTX, firmware 39.44.18, channel 1",
+  "capture_date_utc": "2026-12-06",
+  "center_frequency_hz": 5735000000,
+  "sample_rate": 22400000.079784516,
+  "bandwidth_hz": 20000000,
+  "gain_db": 40,
+  "layout": "channels,samples",
+  "dtype": "complex64",
+  "shape": [2, 896000],
+  "complete": true,
+  "continuity_verified": true,
+  "sha256": "89e2cdd9d57f6ba051f3cf1a0749069ea0c05e4b3e0476f06242bb16304245d2"
+}

@@ -4,6 +4,11 @@
 
 Silicon, registers, memory and media/peripheral behavior. Keep board wiring and measurement conditions explicit.
 
+## AR9201 / Moonlight
+
+- [Moonlight VTX: Sirius/AR9201 Linux, FreeRTOS and radio architecture](../devices/avatar-moonlight-vtx.md)
+- [Moonlight WiMAX-derived waveform and decode method](../protocols/moonlight-radio.md)
+
 ## AR8030 radio
 
 - [Artosyn AR8030 radio firmware](ar8030.md)

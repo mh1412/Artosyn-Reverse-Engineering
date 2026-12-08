@@ -11,6 +11,7 @@ and measured hardware behavior.
 - [Ascent VRX / Gnd485](docs/devices/ascent-vrx.md)
 - [Ascent Lite VTX / Sky482](docs/devices/ascent-lite-vtx.md)
 - [BETAFPV P1 Air](docs/devices/betafpv-p1-air.md)
+- [Avatar Moonlight VTX: Linux, FreeRTOS, media and radio architecture](docs/devices/avatar-moonlight-vtx.md)
 - [BETAFPV P1 HD VRX Nano: HDMI, buttons and wiring](docs/devices/betafpv-p1-vrx-nano.md)
 - [BETAFPV P1 / VR04 HD goggles: LCD, buttons and wiring](docs/devices/betafpv-vr04-hd-goggles.md)
 - [Skydroid G11](docs/devices/skydroid-g11.md)
@@ -18,6 +19,8 @@ and measured hardware behavior.
 - [Artosyn AR8030 radio firmware](docs/soc/ar8030.md)
 - [AR8030 over-the-air waveform and SDR demodulation](docs/protocols/ar8030-sdr-demodulation.md)
 - [AR8030 SDR packet and video decoding results](docs/experiments/ar8030-sdr-decoding.md)
+- [Moonlight radio waveform and WiMAX-derived host decode](docs/protocols/moonlight-radio.md)
+- [Run the Moonlight dual-RX IQ video decoder](tools/moonlight/README.md)
 - [Run the offline SDR decoder: code, exact tables and instructions](tools/ar8030/README.md)
 
 ## Documentation index

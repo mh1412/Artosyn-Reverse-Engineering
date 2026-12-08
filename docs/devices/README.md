@@ -18,6 +18,10 @@ separates its NT99235 air-unit diagram from the P1 / VR04 goggle wiring.
 - [BETAFPV P1 / VR04 HD goggles: LCD, buttons, buzzer and wiring](betafpv-vr04-hd-goggles.md)
 - [BETAFPV VR04 stock platform and related air-unit notes](betafpv-vr04-reference.md)
 
+## Avatar
+
+- [Moonlight VTX: Sirius/AR9201 host, FreeRTOS, media and RF architecture](avatar-moonlight-vtx.md)
+
 ## Skydroid G11
 
 - [Skydroid G11](skydroid-g11.md)
