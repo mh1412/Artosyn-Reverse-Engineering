@@ -98,8 +98,8 @@ direct radio link.
 
 ### Header mapping is a second independent obstacle
 
-After two-channel spatial separation and carrier-polarity correction, each
-An AR9201 header symbol captured from Moonlight VTX repeats 384 distinct coded
+After two-channel spatial separation and carrier-polarity correction, an
+AR9201 header symbol captured from Moonlight VTX repeats 384 distinct coded
 decisions in four adjacent blocks across 1536 data carriers:
 
 ```text

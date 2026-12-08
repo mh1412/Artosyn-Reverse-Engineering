@@ -59,7 +59,7 @@ describes AR8003S.
 | Layer | Evidence and role |
 | --- | --- |
 | Linux | **Observed:** `SMP: Total of 2 processors activated`; `/proc/cpuinfo` and CPU `online` show two Cortex-A7 cores. Linux provides the application processes, USB networking, storage and update services. `fpv_ldy` opens camera, pipeline, H.264/H.265 encoder, and baseband device nodes. |
-| RTOS boot | **Observed / firmware-derived:** stock `/local/shell/run.sh` invokes `boot_assist /dev/mmcblk0p15 --size0 0xC000000 --cmdline factory_dir=/local/factory/`. Its symbols include `boot_load_img` and `boot_start_a7`. Linux logs the FreeRTOS RPC connection at 3.755 s and baseband device registration near 6.4 s. This supports loading the RTOS image to RAM after Linux starts, then releasing another A7 core; the exact release register is not mapped. |
+| RTOS boot | **Observed / firmware-derived:** stock `/local/shell/run.sh` invokes `boot_assist /dev/mmcblk0p15 --size0 0xC000000 --cmdline factory_dir=/local/factory/`. Linux logs the FreeRTOS RPC connection at 3.755 s and baseband device registration near 6.4 s. The [loader trace](../firmware/ar9201-rtos-architecture.md#loader-and-start-handshake) identifies image copying, the boot-address/ready handshake and a software-interrupt write; the earlier core parking/reset sequence remains untraced. |
 | FreeRTOS | **Firmware-derived:** the raw A7 payload contains `phy_*`, `mac_*`, `mlme_*`, RF8003 initialization, video codec, camera, ISP, audio, RPC and memory-service code. These show available services, not that every service is active on Moonlight VTX. `FreeRTos@cpu3` is a diagnostic string; physical core assignment has not been independently measured. |
 | RF8003 | **Observed / inferred:** live RTOS startup selects `chip_type rf8003` and controls RF enable/PA pins. No separate executable upload to the external transceiver was found. RF configuration and calibration are supplied through the factory JSON and RTOS register routines. The high-speed analog/digital boundary and register bus remain untraced. |
 
@@ -69,6 +69,10 @@ Linux in the live system and an RTOS image is started on another A7; the
 remaining core's state is **unknown**. Do not infer that it is idle.
 
 ## Baseband API boundary
+
+See the [detailed RTOS study](../firmware/ar9201-rtos-architecture.md) for
+FreeRTOS V9.0.0 task organization, Linux ICC/ioctl formats, media buffer
+ownership and hardware coordination.
 
 The live `libar_bb.so` (46,092 bytes) is a Linux **client** library. Its
 `ar_bb_open` opens `/dev/baseband`; a common wrapper sends ioctl

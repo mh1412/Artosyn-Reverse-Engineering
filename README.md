@@ -134,6 +134,7 @@ Every documentation page is linked below. Expand a section to browse its studies
 
 - [Firmware components, formats and update paths](docs/firmware/architecture-and-updates.md)
 - [OTRA containers and extraction-tool boundaries](docs/firmware/otra-extraction.md)
+- [AR9201 FreeRTOS architecture on Moonlight VTX: tasks, Linux RPC and hardware coordination](docs/firmware/ar9201-rtos-architecture.md)
 
 **AR8030 radio**
 
