@@ -7,11 +7,13 @@ Silicon, registers, memory and media/peripheral behavior. Keep board wiring and 
 ## AR9201 SoC
 
 - [Artosyn AR9201 / Sirius SoC: CPU, media, baseband and inter-core boundaries](ar9201.md)
+- [AR9201 radio protocol, training and baseband controls](../protocols/ar9201-radio-protocol.md)
 - [Moonlight VTX device implementation](../devices/avatar-moonlight-vtx.md)
 
 ## AR8030 radio
 
 - [Artosyn AR8030 radio firmware](ar8030.md)
+- [AR8030 recovered baseband register map](ar8030-baseband-registers.md)
 - [AR8030 DEV receive startup and search](ar8030-receive-startup.md)
 
 ## AR9311 platform and display

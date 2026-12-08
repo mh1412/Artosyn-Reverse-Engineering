@@ -8,6 +8,10 @@ that observed mode, not every Avatar bandwidth or MCS setting. “WiMAX” here
 describes reused OFDM and QC-LDPC structures, not compliance with a complete
 WiMAX network protocol.
 
+The [AR9201 radio study](ar9201-radio-protocol.md) gives the detailed
+training-sequence comparison, register addresses and control-path evidence.
+This page concentrates on the measured Moonlight capture and host decode.
+
 ## Measured physical parameters
 
 | Parameter | Recovered value | Basis |
