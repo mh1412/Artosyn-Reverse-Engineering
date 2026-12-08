@@ -8,6 +8,9 @@ firmware and published module architecture; the package marking has not been
 inspected. The separate Moonlight DVR board is shown only to distinguish it
 from the transmitting board.
 
+For chip-level findings independent of this device layout, see the
+[AR9201 SoC study](../soc/ar9201.md).
+
 ## Hardware and software map
 
 ```mermaid
