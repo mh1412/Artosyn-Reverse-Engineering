@@ -20,6 +20,7 @@ and measured hardware behavior.
 - [AR8030 over-the-air waveform and SDR demodulation](docs/protocols/ar8030-sdr-demodulation.md)
 - [AR8030 SDR packet and video decoding results](docs/experiments/ar8030-sdr-decoding.md)
 - [Moonlight radio waveform and WiMAX-derived host decode](docs/protocols/moonlight-radio.md)
+- [Moonlight dual-RX SDR video decode and diagnostic frame](docs/experiments/moonlight-sdr-decoding.md)
 - [Run the Moonlight dual-RX IQ video decoder](tools/moonlight/README.md)
 - [Run the offline SDR decoder: code, exact tables and instructions](tools/ar8030/README.md)
 
