@@ -5,8 +5,9 @@
 **Scope:** stock Avatar Moonlight VTX firmware 39.44.18 and live observations
 from 2026-12-06 to 2026-12-08. The AR9201 identification is supported by the
 firmware and published module architecture; the package marking has not been
-inspected. The separate Moonlight DVR board is shown only to distinguish it
-from the transmitting board.
+inspected. The separate Moonlight DVR board is in the camera's physical path;
+the camera routing below is reported by the device owner and has not yet been
+independently traced on the PCB.
 
 For chip-level findings independent of this device layout, see the
 [AR9201 SoC study](../soc/ar9201.md).
@@ -15,7 +16,15 @@ For chip-level findings independent of this device layout, see the
 
 ```mermaid
 flowchart LR
-    CAM[Camera sensor] --> ISP[AR9201 ISP / media hardware]
+    CAM[Camera sensor] -->|MIPI CSI| SPLIT
+    subgraph DVR_BOARD[Moonlight DVR board]
+        SPLIT[MIPI CSI splitter]
+        OTHER[Second splitter output: endpoint unverified]
+        DVR[Polestar DVR SoC / Linux]
+        SPLIT --> OTHER
+    end
+    SPLIT -->|MIPI CSI output to VTX board| CAMIF[AR9201 camera interface]
+    CAMIF --> ISP[AR9201 ISP / media hardware]
     ISP --> CODEC[AR9201 video encoder hardware]
     subgraph SOC[Artosyn Sirius / AR9201-lineage SoC]
         LINUX[Two Cortex-A7 cores: Linux 4.9.38]
@@ -33,12 +42,14 @@ flowchart LR
     CODEC -->|encoded video through stock services| RTOS
     BB <-->|RF signal and register control; exact bus unverified| RF[External RF8003-family transceiver]
     RF <-->|2T2R RF paths| ANT[Amplifiers, filters, antennas]
-    DVR[Separate Polestar DVR board / Linux] -.->|interboard video path not traced| SOC
 ```
 
 This is a **functional** map, not a traced schematic or proof of zero-copy
-buffer routing. The exact camera-to-encoder and VTX-to-DVR connections remain
-open. The RF transceiver is a separate chip; its physical marking and control
+buffer routing. **Owner-reported physical routing:** the camera first reaches
+the DVR board's MIPI CSI splitter, and one splitter output feeds the AR9201
+camera interface on the VTX board. The second output's endpoint, exact
+camera-to-encoder buffer path and DVR recording path remain unverified. The RF
+transceiver is a separate chip; its physical marking and control
 bus have not been independently confirmed on this board. The live startup log
 selects the `rf8003` software path, although some published module material
 describes AR8003S.
