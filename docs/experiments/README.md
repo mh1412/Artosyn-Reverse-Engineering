@@ -8,9 +8,9 @@ Dated investigations of stock firmware and hardware, with their methods, observa
 
 - [SDR packet and video decoding: measured results and reproduction limits](ar8030-sdr-decoding.md)
 
-## Moonlight over-the-air reception
+## AR9201 over-the-air reception
 
-- [Dual-receiver IQ capture and verified HEVC recovery](moonlight-sdr-decoding.md)
+- [Moonlight VTX dual-receiver IQ capture and verified HEVC recovery](moonlight-sdr-decoding.md)
 
 ## Ascent access and recovery
 

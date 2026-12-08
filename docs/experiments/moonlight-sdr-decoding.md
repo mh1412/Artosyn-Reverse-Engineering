@@ -1,8 +1,8 @@
-# Moonlight dual-receiver SDR video decode
+# AR9201 SDR video decode from Moonlight VTX
 
 [Experiments](README.md) · [Documentation index](../../README.md)
 
-**Question:** can a computer recover real encoded video from a stock Moonlight
+**Question:** can a computer recover real encoded video from a stock Moonlight VTX
 over-the-air transmission? **Date:** 2026-12-06, with portable reproduction
 checked on 2026-12-08.
 
@@ -37,7 +37,7 @@ HEVC bytes with the hash above. The independent saved analysis gave the same
 bytes and hash. Reproduction on 2026-12-08 reported LDPC iteration counts
 140/804/16 for zero/one/two iterations.
 
-This is positive evidence of host recovery of the Moonlight **payload and
+This is positive evidence of host recovery of the Moonlight VTX **payload and
 video bitstream**. It is not a full live receiver: native FCH information
 coding, general acquisition over changing settings, link management, pairing,
 and frequency hopping are unresolved. The sample starts midstream and omits
@@ -55,11 +55,11 @@ when an inter-predicted frame is decoded without its earlier keyframe and
 reference pictures. Different decoders may conceal the loss differently or
 refuse to show a frame. The snapshot demonstrates that the recovered bytes
 contain HEVC picture slices; it does **not** reconstruct the original scene or
-validate the candidate parameter sets as Moonlight's actual settings.
+validate the candidate parameter sets as Moonlight VTX's actual settings.
 
 The separate AR8030 SDR replay experiment used a host-translated waveform
 and recovered the same 76,501 bytes on P1 hardware. It did not acquire the
-native Moonlight training/header directly. See the
+native AR9201 training/header captured from Moonlight VTX directly. See the
 [radio protocol study](../protocols/moonlight-radio.md) for that boundary.
 
 No device firmware was changed for this offline reproduction; it only reads

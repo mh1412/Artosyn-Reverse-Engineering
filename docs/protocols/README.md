@@ -21,11 +21,11 @@ Recovered formats at the host, radio, media and MCU boundaries. Hardware framing
 - [AR8030 automatic channel scanning and service lifecycle](ar8030-automatic-channel-scan.md)
 - [AR8030 channel and remote-synchronization reconstruction](ar8030-channel-integration.md)
 
-## AR9201 / Moonlight radio
+## AR9201 radio (Moonlight VTX observations)
 
 - [AR9201 over-the-air protocol, training and baseband controls](ar9201-radio-protocol.md)
-- [Moonlight WiMAX-derived waveform, dual-RX decode and AR8030 boundary](moonlight-radio.md)
-- [Offline Moonlight IQ decoder and sample](../../tools/moonlight/README.md)
+- [AR9201 waveform and dual-RX decode from Moonlight VTX](moonlight-radio.md)
+- [Offline AR9201 IQ decoder and Moonlight VTX sample](../../tools/moonlight/README.md)
 
 ## Ascent management and media
 

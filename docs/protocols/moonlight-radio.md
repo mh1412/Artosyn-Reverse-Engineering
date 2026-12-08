@@ -1,4 +1,4 @@
-# Moonlight radio waveform and host decode
+# AR9201 radio waveform and host decode from Moonlight VTX
 
 [Protocols](README.md) · [Documentation index](../../README.md)
 
@@ -10,7 +10,7 @@ WiMAX network protocol.
 
 The [AR9201 radio study](ar9201-radio-protocol.md) gives the detailed
 training-sequence comparison, register addresses and control-path evidence.
-This page concentrates on the measured Moonlight capture and host decode.
+This page concentrates on the measured Moonlight VTX capture and host decode.
 
 ## Measured physical parameters
 
@@ -36,22 +36,24 @@ After spatial separation and carrier-polarity correction, each header row
 has 1536 data carriers carrying **four adjacent replicas of 384 coded bits**:
 
 ```text
-carrier block:       0..383 | 384..767 | 768..1151 | 1152..1535
-Moonlight header:     b[0:384]  b[0:384]  b[0:384]    b[0:384]
+carrier block:           0..383 | 384..767 | 768..1151 | 1152..1535
+AR9201 (Moonlight VTX):  b[0:384]  b[0:384]  b[0:384]    b[0:384]
 ```
 
 Eight tested header symbols showed zero replica disagreement. The coding and
 semantic interpretation of those 384 distinct bits are not yet fully
 recovered. The AR8030 uses eight 192-bit replicas with a different carrier
-permutation, so its existing header decoder cannot simply parse Moonlight.
+permutation, so its existing header decoder cannot simply parse the AR9201
+header measured on Moonlight VTX.
 
-The long-training reference also differs: in measured coordinates Moonlight
-uses the **A** sequence while stock AR8030 uses **A×B**. The two share a
-sequence primitive and much OFDM numerology, but their native acquisition
-waveforms are not interchangeable. Live AR8030 tests did not acquire the
-unmodified Moonlight waveform. Changing individual shared register bits at
+The long-training reference also differs: in measured coordinates the AR9201
+signal from Moonlight VTX uses the **A** sequence while stock AR8030 uses
+**A×B**. The two share a sequence primitive and much OFDM numerology, but
+their native acquisition waveforms are not interchangeable. Live AR8030 tests
+did not acquire the unmodified AR9201 waveform captured from Moonlight VTX.
+Changing individual shared register bits at
 AR9201 `0x60680240`, `0x6068024c` and `0x6068027c` did not switch the
-Moonlight transmitted training family; these are bounded negative tests, not
+Moonlight VTX transmitted training family; these are bounded negative tests, not
 a proof that the hardware lacks a training selector.
 
 ## Payload to video
@@ -73,8 +75,8 @@ AR8030 receiver and recovered the same 76,501-byte HEVC hash. That test used
 **native AR8030 training, header, pilot grid and transport envelope** supplied
 by the host. It proves a compatible hardware payload-decoding path under
 translation; it does **not** prove that stock AR8030 or current Open8030 can
-receive Moonlight directly, pair, follow hopping, or sustain live video.
+receive Moonlight VTX directly, pair, follow hopping, or sustain live video.
 
 Related: [AR8030 SDR waveform](ar8030-sdr-demodulation.md),
-[Moonlight capture experiment](../experiments/moonlight-sdr-decoding.md), and
-[Moonlight processor architecture](../devices/avatar-moonlight-vtx.md).
+[Moonlight VTX capture experiment](../experiments/moonlight-sdr-decoding.md), and
+[Moonlight VTX processor architecture](../devices/avatar-moonlight-vtx.md).

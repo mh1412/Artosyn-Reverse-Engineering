@@ -5,9 +5,9 @@
 **Scope:** stock Avatar Moonlight VTX firmware 39.44.18 and live observations
 from 2026-12-06 to 2026-12-08. The AR9201 identification is supported by the
 firmware and published module architecture; the package marking has not been
-inspected. The separate Moonlight DVR board is in the camera's physical path;
-the camera routing below is reported by the device owner and has not yet been
-independently traced on the PCB.
+inspected. The separate DVR board in the Moonlight VTX kit is in the camera's
+physical path. The camera routing below is reported by the device owner and
+has not yet been independently traced on the PCB.
 
 For chip-level findings independent of this device layout, see the
 [AR9201 SoC study](../soc/ar9201.md).
@@ -17,7 +17,7 @@ For chip-level findings independent of this device layout, see the
 ```mermaid
 flowchart LR
     CAM[Camera sensor] -->|MIPI CSI| SPLIT
-    subgraph DVR_BOARD[Moonlight DVR board]
+    subgraph DVR_BOARD[Separate DVR board in Moonlight VTX kit]
         SPLIT[MIPI CSI splitter]
         OTHER[Second splitter output: endpoint unverified]
         DVR[Polestar DVR SoC / Linux]
@@ -60,7 +60,7 @@ describes AR8003S.
 | --- | --- |
 | Linux | **Observed:** `SMP: Total of 2 processors activated`; `/proc/cpuinfo` and CPU `online` show two Cortex-A7 cores. Linux provides the application processes, USB networking, storage and update services. `fpv_ldy` opens camera, pipeline, H.264/H.265 encoder, and baseband device nodes. |
 | RTOS boot | **Observed / firmware-derived:** stock `/local/shell/run.sh` invokes `boot_assist /dev/mmcblk0p15 --size0 0xC000000 --cmdline factory_dir=/local/factory/`. Its symbols include `boot_load_img` and `boot_start_a7`. Linux logs the FreeRTOS RPC connection at 3.755 s and baseband device registration near 6.4 s. This supports loading the RTOS image to RAM after Linux starts, then releasing another A7 core; the exact release register is not mapped. |
-| FreeRTOS | **Firmware-derived:** the raw A7 payload contains `phy_*`, `mac_*`, `mlme_*`, RF8003 initialization, video codec, camera, ISP, audio, RPC and memory-service code. These show available services, not that every service is active on Moonlight. `FreeRTos@cpu3` is a diagnostic string; physical core assignment has not been independently measured. |
+| FreeRTOS | **Firmware-derived:** the raw A7 payload contains `phy_*`, `mac_*`, `mlme_*`, RF8003 initialization, video codec, camera, ISP, audio, RPC and memory-service code. These show available services, not that every service is active on Moonlight VTX. `FreeRTos@cpu3` is a diagnostic string; physical core assignment has not been independently measured. |
 | RF8003 | **Observed / inferred:** live RTOS startup selects `chip_type rf8003` and controls RF enable/PA pins. No separate executable upload to the external transceiver was found. RF configuration and calibration are supplied through the factory JSON and RTOS register routines. The high-speed analog/digital boundary and register bus remain untraced. |
 
 Published [AR9201 architecture material](https://opendevices.ru/wp-content/uploads/2025/06/04-ARTOSYN-final.pdf#page=6)
@@ -89,13 +89,13 @@ Its OTRA header at offset 0 declares a **4,890,364-byte** body starting at
 `3d3cf8b64e0cf2ce678c6195181369dedd2b85b96238ef189b182136c22aea28`.
 It is raw ARM code/data/tables, not a filesystem with independently named
 radio and codec files. No separate RF8003 executable was identified. The
-Moonlight DVR/Polestar firmware has its own Linux and a named `chagall.bin`;
-that file should not be attributed to the Sirius radio board.
+DVR/Polestar firmware in the Moonlight VTX kit has its own Linux and a named
+`chagall.bin`; that file should not be attributed to the Sirius radio board.
 
 The stock factory file `/local/factory/baseband/bb_factory_cfg.json` sets RF
 and link parameters; it is configuration data, not executable modem firmware.
 
-See the [Moonlight radio study](../protocols/moonlight-radio.md) and
+See the [Moonlight VTX radio study](../protocols/moonlight-radio.md) and
 [host SDR decode](../experiments/moonlight-sdr-decoding.md). The existing
 [AR8030 device study](../soc/ar8030.md) concerns a separate RISC-V radio
 processor and its own firmware/loader; the two images are not interchangeable.
